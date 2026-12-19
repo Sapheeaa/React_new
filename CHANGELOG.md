@@ -70,4 +70,4 @@
 - **Options considered:** Followed the previously selected API-module-plus-hooks structure and the previously sketched list/detail data flow.
 - **Decision & justification:** Continued with the student's chosen separation: API functions make requests; hooks own independent UI request state.
 - **Concepts explained:** `AbortController` can cancel an obsolete request; API pagination accepts a `page` parameter and returns pagination metadata.
-- **TODO:** Review lint findings around state updates in effects; ensure aborted requests cannot change current loading state; add visible pagination controls and render character cards/links in the list. Tests remain deferred to the testing stage.
+- **TODO:** The `useCharacter` abort guard and persistent detail `Outlet` are now in place; `pnpm build` and `pnpm lint` pass. Connect visible pagination and character-card links; Search UI and tests remain for their planned stages.

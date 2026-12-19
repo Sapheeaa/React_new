@@ -2,6 +2,9 @@ import { useEffect } from 'react';
 import { Outlet, useSearchParams } from 'react-router-dom';
 import { useCharacters } from '../hooks/useCharacters';
 import { getPage, getSearch, buildQuery } from '../utils/searchParams';
+import CharacterCard from '../components/CharacterCard';
+import Pagination from '../components/Pagination';
+import SearchInput from '../components/SearchInput';
 
 function CharactersPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -16,19 +19,42 @@ function CharactersPage() {
   const search = getSearch(searchParams);
 
   const { characters, info, isLoading, error } = useCharacters(page, search);
-  if (isLoading) return <div>Loading...</div>;
-  if (error) return <div>{error}</div>;
+
+  function onSearchChange(value: string) {
+    const next = new URLSearchParams(searchParams);
+    if (value) {
+      next.set('search', value);
+    } else {
+      next.delete('search');
+    }
+    next.set('page', '1');
+    setSearchParams(next);
+  }
 
   return (
     <div>
-      <div>
-        Page {page} of {info?.pages}
-      </div>
-      <ul>
-        {characters.map((c) => (
-          <li key={c.id}>{c.name}</li>
-        ))}
-      </ul>
+      <SearchInput value={search} onChange={onSearchChange} />
+
+      {isLoading && <div>Loading...</div>}
+
+      {error && <div>{error}</div>}
+
+      {!isLoading && !error && (
+        <div>
+          <div>
+            Page {page} of {info?.pages}
+          </div>
+
+          <div>
+            {characters.map((c) => (
+              <CharacterCard key={c.id} character={c} />
+            ))}
+          </div>
+
+          {info && <Pagination page={page} pages={info.pages} />}
+        </div>
+      )}
+
       <Outlet />
     </div>
   );

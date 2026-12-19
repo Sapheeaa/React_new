@@ -25,3 +25,13 @@ export interface CharacterCardProps {
 }
 
 export interface CharacterDetailProps {}
+
+export interface PaginationProps {
+  page: number;
+  pages: number;
+}
+
+export interface SearchInputProps {
+  value: string;
+  onChange: (value: string) => void;
+}

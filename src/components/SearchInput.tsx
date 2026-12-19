@@ -1,6 +1,14 @@
-// Временная заглушка: поле поиска появится на шаге 4.
-function SearchInput() {
-  return <div>Search input will be here</div>;
+import type { SearchInputProps } from '../types';
+
+function SearchInput({ value, onChange }: SearchInputProps) {
+  return (
+    <input
+      type="search"
+      placeholder="Search characters..."
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+    />
+  );
 }
 
 export default SearchInput;

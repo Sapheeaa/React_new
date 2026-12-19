@@ -26,7 +26,11 @@ export function useCharacter(id: string | undefined) {
         if (err instanceof Error && err.name === 'AbortError') return;
         setError(err instanceof Error ? err.message : 'Unknown error');
       })
-      .finally(() => setIsLoading(false));
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
+      });
     return () => controller.abort();
   }, [id]);
 
