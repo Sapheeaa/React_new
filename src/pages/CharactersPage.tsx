@@ -32,28 +32,30 @@ function CharactersPage() {
   }
 
   return (
-    <div>
-      <SearchInput value={search} onChange={onSearchChange} />
-
-      {isLoading && <div>Loading...</div>}
-
-      {error && <div>{error}</div>}
-
-      {!isLoading && !error && (
-        <div>
-          <div>
-            Page {page} of {info?.pages}
-          </div>
-
-          <div>
-            {characters.map((c) => (
-              <CharacterCard key={c.id} character={c} />
-            ))}
-          </div>
-
-          {info && <Pagination page={page} pages={info.pages} />}
+    <div className="catalog-layout">
+      <div>
+        <div className="catalog-header">
+          <h1 className="catalog-title">Characters</h1>
+          <span className="catalog-badge">RICK & MORTY</span>
         </div>
-      )}
+
+        <SearchInput value={search} onChange={onSearchChange} />
+
+        {isLoading && <div>Loading...</div>}
+        {error && <div>{error}</div>}
+
+        {!isLoading && !error && (
+          <div>
+            <div className="cards-grid">
+              {characters.map((c) => (
+                <CharacterCard key={c.id} character={c} />
+              ))}
+            </div>
+
+            {info && <Pagination page={page} pages={info.pages} />}
+          </div>
+        )}
+      </div>
 
       <Outlet />
     </div>

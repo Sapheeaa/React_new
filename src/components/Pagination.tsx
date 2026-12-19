@@ -12,7 +12,7 @@ function Pagination({ page, pages }: PaginationProps) {
   }
 
   return (
-    <div>
+    <div className="pagination">
       <button onClick={() => goToPage(page - 1)} disabled={page <= 1}>
         Prev
       </button>

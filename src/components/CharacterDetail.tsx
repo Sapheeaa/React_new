@@ -13,15 +13,36 @@ function CharacterDetail() {
     navigate(`/characters${query ? `?${query}` : ''}`);
   }
   return (
-    <div>
-      <button onClick={close}>×</button>
+    <div className="detail-panel">
+      <div className="detail-header">
+        <span>CHARACTER DETAILS</span>
+        <button className="detail-close" onClick={close}>
+          ×
+        </button>
+      </div>
       {isLoading && <div>Loading detail...</div>}
       {error && <div>{error}</div>}
       {character && (
         <div>
-          <h2>{character.name}</h2>
-          <p>{character.status}</p>
-          <p>{character.species}</p>
+          <img src={character.image} alt={character.name} />
+          <h2 className="detail-name">{character.name}</h2>
+
+          <div className="detail-row">
+            <span>Status</span>
+            <span>{character.status}</span>
+          </div>
+          <div className="detail-row">
+            <span>Species</span>
+            <span>{character.species}</span>
+          </div>
+          <div className="detail-row">
+            <span>Location</span>
+            <span>{character.location.name}</span>
+          </div>
+          <div className="detail-row">
+            <span>Episodes</span>
+            <span>{character.episode.length}</span>
+          </div>
         </div>
       )}{' '}
     </div>
