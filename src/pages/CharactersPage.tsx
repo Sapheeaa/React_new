@@ -10,7 +10,10 @@ function CharactersPage() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   useEffect(() => {
-    if (!searchParams.has('page')) {
+    const raw = searchParams.get('page');
+    const parsed = Number(raw);
+    const isValidPage = !isNaN(parsed) && parsed > 0 && Number.isInteger(parsed);
+    if (!isValidPage) {
       setSearchParams(buildQuery(1, getSearch(searchParams)), { replace: true });
     }
   }, [searchParams, setSearchParams]);

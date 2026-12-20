@@ -70,4 +70,20 @@
 - **Options considered:** Followed the previously selected API-module-plus-hooks structure and the previously sketched list/detail data flow.
 - **Decision & justification:** Continued with the student's chosen separation: API functions make requests; hooks own independent UI request state.
 - **Concepts explained:** `AbortController` can cancel an obsolete request; API pagination accepts a `page` parameter and returns pagination metadata.
-- **TODO:** The `useCharacter` abort guard and persistent detail `Outlet` are now in place; `pnpm build` and `pnpm lint` pass. Connect visible pagination and character-card links; Search UI and tests remain for their planned stages.
+- **TODO:** The `useCharacter` abort guard, persistent detail `Outlet`, character cards, server pagination controls, URL-backed search, About content, and basic 404 page are now in place. Reconcile invalid `page` values with the URL; complete unit/E2E tests at the testing stage.
+
+## 2026-12-20 — Pagination navigation and page review
+
+- **Did:** Recorded the selected pagination navigation approach and reviewed the About/404 pages and current validation status.
+- **Options considered:** React Router `Link` destinations versus programmatic navigation with `useNavigate`; considered preserving existing query parameters while changing only `page` and avoiding repeated manual `to` construction. Responsive layout was checked against `docs/TASK.md`; it is not listed as a requirement.
+- **Decision & justification:** Use `useNavigate` with a copy of the current `URLSearchParams`, changing only `page` — «при смене страницы нужно сохранить текущие query-параметры (search) и изменить только page. С Link пришлось бы каждый раз собирать to вручную в каждом месте».
+- **Concepts explained:** Updating one query parameter from a copied `URLSearchParams` preserves the others.
+- **TODO:** About content and a basic 404 route are present. `getPage` displays page 1 for invalid values, but the current route only canonicalizes a missing `page`; invalid values such as `?page=abc` remain in the URL. `pnpm build` passes; Oxlint exits successfully with a `CharactersPage` length warning; `pnpm format` currently fails on `AboutPage.tsx` and `CharactersPage.tsx`. Proceed to the planned test stage after deciding test scope/structure and addressing the URL/format findings.
+
+## 2026-12-20 — Testing approach
+
+- **Did:** Selected the network-mocking and E2E organization approach for the testing stage.
+- **Options considered:** Built-in `fetch` mock or MSW for Vitest/RTL; inline selectors or a page-object helper for Playwright; stub the external API with `page.route` or call the live API. Reading: `docs/README.md` → Vitest / RTL and Playwright; `docs/TASK.md` → Features 8–9.
+- **Decision & justification:** Use built-in `fetch` mocks because «для теста важна предсказуемость и быстрая проверка результата работы функции, mock fetch не требует лишней зависимости от сети». Use a page-object helper because «это отдельный файл-помощник, в котором собраны все действия с одной страницей» and repeated controls can be located once and reused. Stub the Rick & Morty API with `page.route` because «E2E-тесты должны быть стабильными и не зависеть от публичного API, который периодически отвечает ошибками».
+- **Concepts explained:** Unit tests mock the network boundary to make outcomes predictable; a page object can centralize reusable page interactions; route interception makes E2E independent of the live API.
+- **TODO:** Before implementation, address the formatting check and ensure invalid `page` values are normalized in the URL as well as in the rendered page. Then write unit tests for routing, pagination, and detail, plus E2E journeys for pagination, opening/closing detail, search, and 404.

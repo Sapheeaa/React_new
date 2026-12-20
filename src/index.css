@@ -290,3 +290,58 @@ body {
   border-color: #97ce4c;
   box-shadow: 0 0 0 2px rgba(151, 206, 76, 0.25);
 }
+
+.simple-page {
+  max-width: 640px;
+  margin: 32px auto;
+  padding: 0 24px;
+}
+
+.about-text {
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.5;
+  margin: 8px 0 16px;
+}
+
+.about-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.about-card-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+.about-card h2 {
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+
+.about-card a {
+  color: #2f5d12;
+  font-weight: 600;
+}
+
+.about-back-link {
+  display: inline-block;
+  margin: 12px 0 20px;
+  padding: 8px 16px;
+  background: #97ce4c;
+  color: #1b1b1b;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.15s ease;
+}
+
+.about-back-link:hover {
+  background: #86bb3e;
+}
