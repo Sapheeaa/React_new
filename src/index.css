@@ -345,3 +345,30 @@ body {
 .about-back-link:hover {
   background: #86bb3e;
 }
+
+.not-found-page {
+  max-width: 480px;
+  margin: 80px auto;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.not-found-code {
+  font-size: 96px;
+  font-weight: 800;
+  line-height: 1;
+  margin: 12px 0;
+  color: #1b1b1b;
+}
+
+.not-found-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.not-found-text {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0 0 20px;
+}

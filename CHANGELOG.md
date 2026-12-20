@@ -86,4 +86,12 @@
 - **Options considered:** Built-in `fetch` mock or MSW for Vitest/RTL; inline selectors or a page-object helper for Playwright; stub the external API with `page.route` or call the live API. Reading: `docs/README.md` → Vitest / RTL and Playwright; `docs/TASK.md` → Features 8–9.
 - **Decision & justification:** Use built-in `fetch` mocks because «для теста важна предсказуемость и быстрая проверка результата работы функции, mock fetch не требует лишней зависимости от сети». Use a page-object helper because «это отдельный файл-помощник, в котором собраны все действия с одной страницей» and repeated controls can be located once and reused. Stub the Rick & Morty API with `page.route` because «E2E-тесты должны быть стабильными и не зависеть от публичного API, который периодически отвечает ошибками».
 - **Concepts explained:** Unit tests mock the network boundary to make outcomes predictable; a page object can centralize reusable page interactions; route interception makes E2E independent of the live API.
-- **TODO:** Before implementation, address the formatting check and ensure invalid `page` values are normalized in the URL as well as in the rendered page. Then write unit tests for routing, pagination, and detail, plus E2E journeys for pagination, opening/closing detail, search, and 404.
+- **TODO:** Implement unit tests for routing, pagination, and detail, plus E2E journeys for pagination, opening/closing detail, search, and 404. The current E2E smoke test needs updating and Chromium must be installed locally to run Playwright.
+
+## 2026-12-20 — 404 and test-stage readiness check
+
+- **Did:** Rechecked the 404 route, page normalization, and current validation/test status.
+- **Options considered:** Not a new design choice; verified the implemented routes and compared current tests with the required coverage in `docs/TASK.md`.
+- **Decision & justification:** Proceed to the test stage; About content and the 404 page are already implemented. The student considers the page complete and is moving on to tests.
+- **Concepts explained:** The current unit smoke test passing does not establish the required routing/pagination/detail coverage; Playwright needs its Chromium browser installed before E2E tests can launch.
+- **TODO:** `pnpm build`, `pnpm format`, `pnpm test`, and `pnpm lint` pass (lint reports a non-blocking `CharactersPage` length warning). Invalid/non-positive page values are normalized to page 1 in the URL. The current single unit test only checks navigation; `pnpm e2e` is blocked because Chromium is not installed, and its smoke spec still expects the old “Character Catalog” heading. Write the required tests and update the smoke spec as part of that work.
