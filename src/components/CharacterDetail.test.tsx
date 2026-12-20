@@ -21,7 +21,19 @@ function renderDetail(entry = '/characters/1?page=2&search=rick') {
 }
 
 describe('CharacterDetail', () => {
-  it('shows loading, then character data', () => {
+  it('shows loading state', () => {
+    vi.spyOn(hook, 'useCharacter').mockReturnValue({
+      character: null,
+      isLoading: true,
+      error: null,
+    });
+
+    renderDetail();
+
+    expect(screen.getByText('Loading detail...')).toBeInTheDocument();
+  });
+
+  it('shows character data', () => {
     vi.spyOn(hook, 'useCharacter').mockReturnValue({
       character: {
         id: 1,

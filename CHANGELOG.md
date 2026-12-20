@@ -94,4 +94,20 @@
 - **Options considered:** Not a new design choice; verified the implemented routes and compared current tests with the required coverage in `docs/TASK.md`.
 - **Decision & justification:** Proceed to the test stage; About content and the 404 page are already implemented. The student considers the page complete and is moving on to tests.
 - **Concepts explained:** The current unit smoke test passing does not establish the required routing/pagination/detail coverage; Playwright needs its Chromium browser installed before E2E tests can launch.
-- **TODO:** `pnpm build`, `pnpm format`, `pnpm test`, and `pnpm lint` pass (lint reports a non-blocking `CharactersPage` length warning). Invalid/non-positive page values are normalized to page 1 in the URL. The current single unit test only checks navigation; `pnpm e2e` is blocked because Chromium is not installed, and its smoke spec still expects the old “Character Catalog” heading. Write the required tests and update the smoke spec as part of that work.
+- **TODO:** Unit and E2E tests are now implemented and pass; see the 2026-12-21 verification entry for coverage and remaining gaps.
+
+## 2026-12-21 — Full task verification
+
+- **Did:** Compared the project with the published Task 2 requirements and ran harness, lint, formatting, coverage, build (through the E2E web server), and Playwright checks.
+- **Options considered:** Not a design decision; assessed each functional and technical requirement against the current source, tests, configuration, and available repository metadata.
+- **Decision & justification:** No new implementation decision. The student requested a complete requirement check before considering the task ready.
+- **Concepts explained:** Passing aggregate coverage does not itself prove each required user journey is asserted; E2E checks should verify visible results as well as URL changes.
+- **TODO:** Current validations: `pnpm verify:harness`; `pnpm lint` (warnings only); `pnpm coverage` (24 tests, 85.71% statements/lines, 83.05% branches, 84.84% functions); `pnpm e2e` (4 tests). `pnpm format` now fails only on the latest `CharacterDetail.test.tsx` edit. Remaining gaps: add a unit test for pagination behavior; strengthen E2E pagination/search assertions to verify visible content changes; provide deployment URL/configuration and PR destination for final confirmation. GitHub PR status could not be checked in this environment.
+
+## 2026-12-21 — Detail loading test updated
+
+- **Did:** Separated the detail loading-state assertion from the character-data assertion.
+- **Options considered:** Not a new design decision; reviewed the student's test change against the detail loading requirement.
+- **Decision & justification:** The student reported the detail test fix; no separate design choice was requested.
+- **Concepts explained:** A loading-state test should render the component with loading state active and assert the loading indicator, separately from the loaded-data state.
+- **TODO:** The focused detail test passes (4 tests); full coverage suite passes (24 tests) and coverage thresholds remain met. Run `pnpm format:fix` or format the changed test, then rerun `pnpm format`. Pagination unit coverage, stronger visible-result assertions in E2E pagination/search, and deployment/PR confirmation remain.
