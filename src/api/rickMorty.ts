@@ -20,7 +20,7 @@ export async function fetchCharacters(
 export async function fetchCharacter(id: string, signal?: AbortSignal): Promise<Character> {
   const responce = await fetch(`${BASE_URL}/character/${id}`, { signal });
   if (!responce.ok) {
-    throw new Error(`Character not found:${responce.status}`);
+    throw new Error(`Character not found: ${responce.status}`);
   }
   return responce.json();
 }
