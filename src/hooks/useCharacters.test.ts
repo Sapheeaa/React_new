@@ -46,6 +46,16 @@ describe('useCharacters', () => {
     expect(result.current.error).toBe('Network error');
   });
 
+  it('exposes an unavailable page separately from a network error', async () => {
+    vi.spyOn(api, 'fetchCharacters').mockRejectedValue(new api.CharacterPageNotFoundError(999));
+
+    const { result } = renderHook(() => useCharacters(999, ''));
+
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(result.current.pageNotFound).toBe(true);
+    expect(result.current.error).toBeNull();
+  });
+
   it('ignores AbortError', async () => {
     const abortError = new Error('aborted');
     abortError.name = 'AbortError';

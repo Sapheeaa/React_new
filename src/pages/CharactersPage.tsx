@@ -21,7 +21,7 @@ function CharactersPage() {
   const page = getPage(searchParams);
   const search = getSearch(searchParams);
 
-  const { characters, info, isLoading, error } = useCharacters(page, search);
+  const { characters, info, isLoading, error, pageNotFound } = useCharacters(page, search);
 
   function onSearchChange(value: string) {
     const next = new URLSearchParams(searchParams);
@@ -30,6 +30,12 @@ function CharactersPage() {
     } else {
       next.delete('search');
     }
+    next.set('page', '1');
+    setSearchParams(next);
+  }
+
+  function returnToFirstPage() {
+    const next = new URLSearchParams(searchParams);
     next.set('page', '1');
     setSearchParams(next);
   }
@@ -45,17 +51,30 @@ function CharactersPage() {
         <SearchInput value={search} onChange={onSearchChange} />
 
         {isLoading && <div>Loading...</div>}
-        {error && <div>{error}</div>}
+        {error && <div role="alert">{error}</div>}
 
-        {!isLoading && !error && (
+        {pageNotFound && (
           <div>
-            <div className="cards-grid">
-              {characters.map((c) => (
-                <CharacterCard key={c.id} character={c} />
-              ))}
-            </div>
+            <output>Page {page} is not available.</output>
+            <button onClick={returnToFirstPage}>Return to page 1</button>
+          </div>
+        )}
 
-            {info && <Pagination page={page} pages={info.pages} />}
+        {!isLoading && !error && !pageNotFound && (
+          <div>
+            {characters.length === 0 ? (
+              <output>
+                {search ? `No characters found for "${search}".` : 'No characters found.'}
+              </output>
+            ) : (
+              <div className="cards-grid">
+                {characters.map((c) => (
+                  <CharacterCard key={c.id} character={c} />
+                ))}
+              </div>
+            )}
+
+            {info && info.pages > 0 && <Pagination page={page} pages={info.pages} />}
           </div>
         )}
       </div>

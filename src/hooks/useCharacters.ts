@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fetchCharacters } from '../api/rickMorty';
+import { CharacterPageNotFoundError, fetchCharacters } from '../api/rickMorty';
 import type { Character, Info } from '../types';
 
 export function useCharacters(page: number, search: string) {
@@ -7,12 +7,15 @@ export function useCharacters(page: number, search: string) {
   const [info, setInfo] = useState<Info | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [pageNotFound, setPageNotFound] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
     // oxlint-disable-next-line react/set-state-in-effect
     setIsLoading(true);
     // oxlint-disable-next-line react/set-state-in-effect
     setError(null);
+    // oxlint-disable-next-line react/set-state-in-effect
+    setPageNotFound(false);
 
     fetchCharacters(page, search, controller.signal)
       .then((data) => {
@@ -21,6 +24,10 @@ export function useCharacters(page: number, search: string) {
       })
       .catch((err) => {
         if (err instanceof Error && err.name === 'AbortError') return;
+        if (err instanceof CharacterPageNotFoundError) {
+          setPageNotFound(true);
+          return;
+        }
         setError(err instanceof Error ? err.message : 'Uncnown error');
       })
       .finally(() => {
@@ -31,5 +38,5 @@ export function useCharacters(page: number, search: string) {
 
     return () => controller.abort();
   }, [page, search]);
-  return { characters, info, isLoading, error };
+  return { characters, info, isLoading, error, pageNotFound };
 }

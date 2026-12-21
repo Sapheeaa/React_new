@@ -45,6 +45,26 @@ describe('rickAndMorty API', () => {
     );
   });
 
+  it('fetchCharacters treats a search 404 as no matches', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('', { status: 404 }));
+
+    await expect(fetchCharacters(1, 'nonexistentxyz123')).resolves.toEqual({
+      info: { count: 0, pages: 0, next: null, prev: null },
+      results: [],
+    });
+  });
+
+  it('fetchCharacters distinguishes an unavailable page from a network failure', async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValue(new Response('', { status: 404 }));
+
+    await expect(fetchCharacters(999, '')).rejects.toThrow('Page 999 is not available');
+
+    fetchMock.mockRejectedValue(new TypeError('Network unavailable'));
+    await expect(fetchCharacters(1, '')).rejects.toThrow('Network unavailable');
+  });
+
   it('fetchCharacter returns one character', async () => {
     const fetchMock = vi
       .spyOn(globalThis, 'fetch')

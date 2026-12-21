@@ -127,3 +127,11 @@
 - **Decision & justification:** «Деплой кладёт приложение в /React_new/routing/, а не в /React_new/. Поэтому канонический путь — /React_new/routing/».
 - **Concepts explained:** Vite's asset base, React Router's basename, and Playwright's baseURL must agree with the deployed directory.
 - **TODO:** `pnpm e2e` passes all 4 tests (including the production build/preview); `pnpm verify:harness` passes; `pnpm lint` exits successfully with warnings. `pnpm format` still fails on the pre-existing uncommitted `src/hooks/useCharacter.ts` edit, which was preserved. Verify the live path and nested-route fallback after the next deployment.
+
+## 2026-12-22 — Recovering from a missing results page
+
+- **Did:** Treated search 404s as empty results, exposed unavailable numeric pages as a separate recoverable state, and kept network errors separate. Added an explicit page-1 recovery control that preserves search.
+- **Options considered:** Automatically replace an unavailable page with page 1, or show that the requested page is unavailable and let the user navigate back; compared clarity, URL updates, and browser history. Reading: `docs/router.md` → Hooks (`useSearchParams`); `docs/TASK.md` → Features 3 and 5.
+- **Decision & justification:** «пользователь явно видит, что такой страницы нет, и сам решает, когда вернуться на первую. URL меняется только после его действия, поэтому исправление остаётся понятным и видимым в истории. При этом сетевые ошибки и пустой поиск остаются отдельными состояниями».
+- **Concepts explained:** The API uses HTTP 404 for both a search with no matches and an unavailable page, so the app must interpret the response in request context; network failures stay distinct.
+- **TODO:** Complete. `App.test.tsx` stubs `fetch`; RTL covers no matches, page recovery, Prev/Next URL updates, preserved search, and boundary buttons; E2E checks visible results after pagination/search and confirms detail close hides the panel while retaining page/search. `pnpm coverage` passes (30 tests; 88.28% statements, 88.42% lines); `pnpm e2e` passes (4 tests); build/type-check passes through E2E; `pnpm format` and `pnpm verify:harness` pass. `pnpm lint` exits successfully with warnings.
