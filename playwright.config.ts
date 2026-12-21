@@ -13,6 +13,7 @@
  * ===================== /AI-COACH-RULES =====================
  */
 import { defineConfig, devices } from '@playwright/test';
+import process from 'node:process';
 
 const PORT = 4173;
 
@@ -24,7 +25,7 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   reporter: 'html',
   use: {
-    baseURL: `http://localhost:${PORT}`,
+    baseURL: `http://localhost:${PORT}/React_new/`,
     trace: 'on-first-retry',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],

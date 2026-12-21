@@ -111,3 +111,11 @@
 - **Decision & justification:** The student reported the detail test fix; no separate design choice was requested.
 - **Concepts explained:** A loading-state test should render the component with loading state active and assert the loading indicator, separately from the loaded-data state.
 - **TODO:** The focused detail test passes (4 tests); full coverage suite passes (24 tests) and coverage thresholds remain met. Run `pnpm format:fix` or format the changed test, then rerun `pnpm format`. Pagination unit coverage, stronger visible-result assertions in E2E pagination/search, and deployment/PR confirmation remain.
+
+## 2026-12-21 — E2E base-path diagnosis
+
+- **Did:** Identified that Playwright navigations starting with `/` bypass the configured `/React_new/` base path; recorded the selected fix approach.
+- **Options considered:** Keep `/React_new/` and make E2E navigation relative to `baseURL`, or configure the test build/router for `/`; compared deployment fidelity and avoiding a mismatched test configuration. Reading: `docs/TASK.md` E2E/build requirements and `docs/README.md` Playwright.
+- **Decision & justification:** Keep the `/React_new/` base path and use relative E2E navigation — «отому что так тесты проверяют ровно ту сборку, которая уйдёт на деплой, и не дублируют базовый путь».
+- **Concepts explained:** A `page.goto` URL beginning with `/` resolves from the origin root, not from the path portion of `baseURL`.
+- **TODO:** Update `CharactersPage.goto` and the 404 spec to navigate relative to `baseURL`, then rerun `pnpm exec playwright test`.

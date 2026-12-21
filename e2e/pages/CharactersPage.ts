@@ -6,7 +6,7 @@ export class CharactersPage {
   async goto(pageNumber = 1, search = '') {
     const query = new URLSearchParams({ page: String(pageNumber) });
     if (search) query.set('search', search);
-    await this.page.goto(`/characters?${query.toString()}`);
+    await this.page.goto(`characters?${query.toString()}`);
   }
 
   async clickNext() {
