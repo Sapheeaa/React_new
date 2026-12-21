@@ -20,7 +20,7 @@ import './index.css';
 
 createRoot(document.querySelector('#root')!).render(
   <StrictMode>
-    <BrowserRouter basename="/React_new/">
+    <BrowserRouter basename="/React_new/routing/">
       <App />
     </BrowserRouter>
   </StrictMode>,

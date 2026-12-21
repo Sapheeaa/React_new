@@ -11,17 +11,35 @@ export function useCharacter(id: string | undefined) {
     if (!id) {
       // oxlint-disable-next-line react/set-state-in-effect
       setCharacter(null);
+      // oxlint-disable-next-line react/set-state-in-effect
+      setError(null);
+      return;
+    }
+
+    if (!/^\d+$/.test(id)) {
+      // oxlint-disable-next-line react/set-state-in-effect
+      setCharacter(null);
+      // oxlint-disable-next-line react/set-state-in-effect
+      setError('Character not found');
       return;
     }
 
     const controller = new AbortController();
     // oxlint-disable-next-line react/set-state-in-effect
     setCharacter(null);
+    // oxlint-disable-next-line react/set-state-in-effect
     setIsLoading(true);
+    // oxlint-disable-next-line react/set-state-in-effect
     setError(null);
 
     fetchCharacter(id, controller.signal)
-      .then(setCharacter)
+      .then((data) => {
+        if (Array.isArray(data)) {
+          setError('Character not found');
+          return;
+        }
+        setCharacter(data);
+      })
       .catch((err) => {
         if (err instanceof Error && err.name === 'AbortError') return;
         setError(err instanceof Error ? err.message : 'Unknown error');
@@ -31,6 +49,7 @@ export function useCharacter(id: string | undefined) {
           setIsLoading(false);
         }
       });
+
     return () => controller.abort();
   }, [id]);
 

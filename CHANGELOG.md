@@ -119,3 +119,11 @@
 - **Decision & justification:** Keep the `/React_new/` base path and use relative E2E navigation — «отому что так тесты проверяют ровно ту сборку, которая уйдёт на деплой, и не дублируют базовый путь».
 - **Concepts explained:** A `page.goto` URL beginning with `/` resolves from the origin root, not from the path portion of `baseURL`.
 - **TODO:** Update `CharactersPage.goto` and the 404 spec to navigate relative to `baseURL`, then rerun `pnpm exec playwright test`.
+
+## 2026-12-22 — Deployment base path
+
+- **Did:** Aligned Vite's build base, React Router's basename, and Playwright's baseURL/readiness URL with the deployed `/React_new/routing/` location.
+- **Options considered:** Keep `/React_new/` and change publishing to place build contents there, or align Vite, React Router, and Playwright with `/React_new/routing/`; compared the publishing workflow's actual destination, asset locations, and whether preview/E2E exercise the deployed path. Reading: `docs/TASK.md` → Technical Requirements, item 5.
+- **Decision & justification:** «Деплой кладёт приложение в /React_new/routing/, а не в /React_new/. Поэтому канонический путь — /React_new/routing/».
+- **Concepts explained:** Vite's asset base, React Router's basename, and Playwright's baseURL must agree with the deployed directory.
+- **TODO:** `pnpm e2e` passes all 4 tests (including the production build/preview); `pnpm verify:harness` passes; `pnpm lint` exits successfully with warnings. `pnpm format` still fails on the pre-existing uncommitted `src/hooks/useCharacter.ts` edit, which was preserved. Verify the live path and nested-route fallback after the next deployment.
