@@ -26,7 +26,7 @@ describe('useProducts', () => {
       'fetch',
       vi.fn().mockResolvedValue({
         ok: true,
-        json: async () => [mockProduct],
+        json: () => Promise.resolve([mockProduct]),
       }),
     );
 
