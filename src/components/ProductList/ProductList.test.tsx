@@ -27,7 +27,7 @@ beforeEach(() => {
     'fetch',
     vi.fn().mockResolvedValue({
       ok: true,
-      json: async () => mockProducts,
+      json: () => Promise.resolve([mockProducts]),
     }),
   );
 });

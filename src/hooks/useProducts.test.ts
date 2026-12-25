@@ -46,7 +46,7 @@ describe('useProducts', () => {
       vi.fn().mockResolvedValue({
         ok: false,
         status: 500,
-        json: async () => ({}),
+        json: () => Promise.resolve([mockProduct]),
       }),
     );
 

@@ -29,7 +29,7 @@ describe('ProductCard', () => {
   it('добавляет товар в корзину по клику', () => {
     render(<ProductCard product={mockProduct} />);
 
-    fireEvent.click(screen.getByRole('button', { name: /add to cart/i }));
+    fireEvent.click(screen.getByRole('button', { name: /add to cart/iu }));
 
     const items = useCartStore.getState().items;
     expect(items).toHaveLength(1);
