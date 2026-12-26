@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
-import { useProducts } from './useProducts';
+import { useProducts } from './use-products';
+import { ERROR_MESSAGES } from '../constants/messages';
 import type { Product } from '../types/product';
 
 const mockProduct: Product = {
@@ -53,7 +54,7 @@ describe('useProducts', () => {
     const { result } = renderHook(() => useProducts());
     await waitFor(() => expect(result.current.loading).toBe(false));
 
-    expect(result.current.error).toBe('Сервер временно недоступен. Попробуйте позже.');
+    expect(result.current.error).toBe(ERROR_MESSAGES.server);
     expect(result.current.products).toEqual([]);
   });
 
@@ -63,8 +64,6 @@ describe('useProducts', () => {
     const { result } = renderHook(() => useProducts());
     await waitFor(() => expect(result.current.loading).toBe(false));
 
-    expect(result.current.error).toBe(
-      'Не удалось подключиться к серверу. Проверьте интернет-соединение.',
-    );
+    expect(result.current.error).toBe(ERROR_MESSAGES.network);
   });
 });

@@ -1,7 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import { ProductList } from './ProductList';
+import { ProductList } from './product-list';
 import type { Product } from '../../types/product';
+import { ERROR_MESSAGES } from '../../constants/messages';
 
 const mockProducts: Product[] = [
   {
@@ -51,8 +52,6 @@ describe('ProductList', () => {
   it('показывает ошибку при сбое запроса', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 500 }));
     render(<ProductList />);
-    await waitFor(() =>
-      expect(screen.getByText('Сервер временно недоступен. Попробуйте позже.')).toBeInTheDocument(),
-    );
+    await waitFor(() => expect(screen.getByText(ERROR_MESSAGES.server)).toBeInTheDocument());
   });
 });

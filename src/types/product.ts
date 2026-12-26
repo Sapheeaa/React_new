@@ -6,7 +6,3 @@ export interface Product {
   category: string;
   image: string;
 }
-
-export interface ProductCardProps {
-  product: Product;
-}

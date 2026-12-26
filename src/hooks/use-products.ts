@@ -1,12 +1,7 @@
 import { useEffect, useState } from 'react';
+import { PRODUCTS_ENDPOINT } from '../constants/api';
+import { ERROR_MESSAGES } from '../constants/messages';
 import type { Product } from '../types/product';
-
-const ERROR_MESSAGES = {
-  network: 'Не удалось подключиться к серверу. Проверьте интернет-соединение.',
-  server: 'Сервер временно недоступен. Попробуйте позже.',
-  parse: 'Сервер вернул некорректные данные. Попробуйте позже.',
-  unknown: 'Что-то пошло не так. Попробуйте обновить страницу.',
-} as const;
 
 export function useProducts() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -18,7 +13,7 @@ export function useProducts() {
 
     async function fetchProducts() {
       try {
-        const response = await fetch('https://fakestoreapi.com/products', {
+        const response = await fetch(PRODUCTS_ENDPOINT, {
           signal: controller.signal,
         });
 

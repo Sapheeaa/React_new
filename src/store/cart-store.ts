@@ -1,6 +1,21 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { CartItem, CartState } from '../types/cart';
+import { CART_STORAGE_KEY } from '../constants/storage';
+
+interface CartItem {
+  id: number;
+  title: string;
+  price: number;
+  image: string;
+  quantity: number;
+}
+
+interface CartState {
+  items: CartItem[];
+  addItem: (product: Omit<CartItem, 'quantity'>) => void;
+  removeItem: (id: number) => void;
+  setQuantity: (id: number, quantity: number) => void;
+}
 
 export const useCartStore = create<CartState>()(
   persist(
@@ -47,6 +62,6 @@ export const useCartStore = create<CartState>()(
           return { items: updatedItems };
         }),
     }),
-    { name: 'cart-storage' },
+    { name: CART_STORAGE_KEY },
   ),
 );

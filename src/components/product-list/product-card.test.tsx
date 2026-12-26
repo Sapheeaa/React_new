@@ -1,7 +1,8 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { ProductCard } from './ProductCard';
-import { useCartStore } from '../../store/cartStore';
+import { ProductCard } from './product-card';
+import { useCartStore } from '../../store/cart-store';
+import { UI_TEXT } from '../../constants/ui';
 import type { Product } from '../../types/product';
 
 const mockProduct: Product = {
@@ -29,7 +30,7 @@ describe('ProductCard', () => {
   it('добавляет товар в корзину по клику', () => {
     render(<ProductCard product={mockProduct} />);
 
-    fireEvent.click(screen.getByRole('button', { name: /add to cart/iu }));
+    fireEvent.click(screen.getByRole('button', { name: UI_TEXT.addToCart }));
 
     const items = useCartStore.getState().items;
     expect(items).toHaveLength(1);

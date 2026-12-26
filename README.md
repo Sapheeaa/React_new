@@ -66,7 +66,7 @@ pnpm build       # type-check + production build
 - **Oxlint** (`.oxlintrc.json` — recommended + React/TypeScript/jsx-a11y) as the linter.
 - **Oxfmt** (`.oxfmtrc.json`) as the formatter — one unified oxc toolchain with Oxlint.
 - **Vitest + React Testing Library + jsdom + jest-dom** for unit/component tests (a smoke test is in
-  `src/App.test.tsx` — replace it with real tests).
+  `src/app.test.tsx` — replace it with real tests).
 - **Playwright** for end-to-end tests (config in `playwright.config.ts`, specs in `e2e/`; a smoke spec is
   included). Vitest owns `src/**`, Playwright owns `e2e/**` — separate globs.
 - **Husky** hooks: pre-commit runs `verify:harness` + `lint` + `format`, pre-push runs

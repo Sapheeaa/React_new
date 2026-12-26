@@ -1,13 +1,15 @@
-import { useProducts } from '../../hooks/useProducts';
-import { ProductCard } from './ProductCard';
-import styles from './ProductList.module.css';
+import { useProducts } from '../../hooks/use-products';
+import { UI_TEXT, SKELETON_COUNT } from '../../constants/ui';
+import { ProductCard } from './product-card';
+import styles from './index.module.css';
 
-export function ProductList() {
+export const ProductList = () => {
   const { products, loading, error } = useProducts();
+
   if (loading) {
     return (
       <div className={styles.grid}>
-        {Array.from({ length: 6 }).map((_, i) => (
+        {Array.from({ length: SKELETON_COUNT }).map((_, i) => (
           <div key={i} className={styles.skeleton} />
         ))}
       </div>
@@ -19,7 +21,7 @@ export function ProductList() {
   }
 
   if (products.length === 0) {
-    return <p className={styles.empty}>Товаров пока нет.</p>;
+    return <p className={styles.empty}>{UI_TEXT.emptyProducts}</p>;
   }
 
   return (
@@ -29,4 +31,4 @@ export function ProductList() {
       ))}
     </div>
   );
-}
+};

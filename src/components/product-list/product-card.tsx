@@ -1,6 +1,11 @@
-import type { ProductCardProps } from '../../types/product';
-import { useCartStore } from '../../store/cartStore';
-import styles from './ProductList.module.css';
+import type { Product } from '../../types/product';
+import { useCartStore } from '../../store/cart-store';
+import { UI_TEXT } from '../../constants/ui';
+import styles from './index.module.css';
+
+interface ProductCardProps {
+  product: Product;
+}
 
 export function ProductCard({ product }: ProductCardProps) {
   const addItem = useCartStore((s) => s.addItem);
@@ -10,7 +15,7 @@ export function ProductCard({ product }: ProductCardProps) {
       <h3 className={styles.title}>{product.title}</h3>
       <p className={styles.price}>${product.price.toFixed(2)}</p>
       <button type="button" className={styles.addButton} onClick={() => addItem(product)}>
-        Add to cart
+        {UI_TEXT.addToCart}
       </button>
     </article>
   );
