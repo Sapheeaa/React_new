@@ -3,7 +3,7 @@ import { PRODUCTS_ENDPOINT } from '../constants/api';
 import { ERROR_MESSAGES } from '../constants/messages';
 import type { Product } from '../types/product';
 
-export function useProducts() {
+export const useProducts = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -11,7 +11,7 @@ export function useProducts() {
   useEffect(() => {
     const controller = new AbortController();
 
-    async function fetchProducts() {
+    const fetchProducts = async () => {
       try {
         const response = await fetch(PRODUCTS_ENDPOINT, {
           signal: controller.signal,
@@ -29,7 +29,7 @@ export function useProducts() {
       } finally {
         setLoading(false);
       }
-    }
+    };
 
     fetchProducts();
 
@@ -37,11 +37,11 @@ export function useProducts() {
   }, []);
 
   return { products, loading, error };
-}
+};
 
-function toUserMessage(err: unknown): string {
+const toUserMessage = (err: unknown): string => {
   if (err instanceof TypeError) return ERROR_MESSAGES.network;
   if (err instanceof Error && err.message.startsWith('HTTP ')) return ERROR_MESSAGES.server;
   if (err instanceof SyntaxError) return ERROR_MESSAGES.parse;
   return ERROR_MESSAGES.unknown;
-}
+};

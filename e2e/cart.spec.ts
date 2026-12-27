@@ -43,4 +43,17 @@ test.describe('Корзина', () => {
     await page.getByRole('button', { name: 'Your cart' }).click();
     await expect(page.getByText('Subtotal')).toBeVisible();
   });
+
+  test('корзина сохраняется при открытии/закрытии корзины', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Add to cart' }).first().click();
+
+    await page.getByRole('button', { name: 'Your cart' }).click();
+    await expect(page.getByText('Your cart')).toBeVisible();
+
+    await page.getByRole('button', { name: /Закрыть корзину/ }).click();
+    await expect(page.getByText('Your cart')).not.toBeVisible();
+
+    await expect(page.locator('header')).toContainText('1');
+  });
 });

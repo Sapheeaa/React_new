@@ -143,3 +143,19 @@
 - **Decision & justification:** Pending — must deploy and add live link to PR description; PR must target `state-management`, not `main`, and include the score checklist.
 - **Concepts explained:** Deployment is required by TASK.md (penalty otherwise); PR checklist confirms each Feature is satisfied.
 - **TODO:** Deploy, add link to PR, open PR with checklist.
+
+## 2026-12-27 — Coaching scope
+
+- **Did:** Declined a request to apply every review finding in one pass; this work remains student-driven.
+- **Options considered:** Review and correct everything at once, or review the current implementation and proceed through small, justified steps.
+- **Decision & justification:** The student asked for a complete sweep; implementation is deferred until the relevant step is reviewed and confirmed.
+- **Concepts explained:** None.
+- **TODO:** Review the implementation and choose the next focused improvement.
+
+## 2026-12-27 — Function syntax consistency
+
+- **Did:** Converted `App`, `ProductCard`, `useProducts`, `fetchProducts`, and `toUserMessage` to `const`-assigned arrow functions.
+- **Options considered:** Preserve the existing declaration choices, or standardize declarations as `const`-assigned arrow functions; considered consistency, readability, and hoisting.
+- **Decision & justification:** The student chose `const`-assigned arrow functions "чтобы все было в едином стисе с использованием современного синтаксиса".
+- **Concepts explained:** Function declarations and arrow functions are both modern JavaScript; arrow functions assigned to `const` are not hoisted.
+- **TODO:** Decide whether to address E2E coverage for navigation and deterministic API stubbing.

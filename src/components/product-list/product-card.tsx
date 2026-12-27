@@ -7,7 +7,7 @@ interface ProductCardProps {
   product: Product;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export const ProductCard = ({ product }: ProductCardProps) => {
   const addItem = useCartStore((s) => s.addItem);
   return (
     <article className={styles.card}>
@@ -19,4 +19,4 @@ export function ProductCard({ product }: ProductCardProps) {
       </button>
     </article>
   );
-}
+};

@@ -12,7 +12,7 @@ import { ProductList } from './components/product-list/product-list';
 import { UI_TEXT } from './constants/ui';
 import styles from './app.module.css';
 
-export function App() {
+export const App = () => {
   return (
     <ThemeProvider>
       <div className={styles.page}>
@@ -24,6 +24,6 @@ export function App() {
       </div>
     </ThemeProvider>
   );
-}
+};
 
 export default App;
