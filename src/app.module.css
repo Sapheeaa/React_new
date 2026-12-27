@@ -1,0 +1,14 @@
+.page {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.main {
+  padding: 2rem;
+}
+
+.heading {
+  margin: 0 0 1rem;
+  font-size: 1.75rem;
+}
