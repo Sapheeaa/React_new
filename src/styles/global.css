@@ -11,6 +11,18 @@
   --radius: 16px;
   --shadow: 0 8px 24px rgba(31, 36, 33, 0.08);
 }
+[data-theme='dark'] {
+  --bg: #141816;
+  --surface: #1c211e;
+  --surface-soft: #232925;
+  --text: #f2f2f0;
+  --text-muted: #a7aca8;
+  --border: #2c332e;
+  --accent: #6fae8f;
+  --accent-text: #0e1511;
+  --danger: #e57368;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
 
 * {
   box-sizing: border-box;

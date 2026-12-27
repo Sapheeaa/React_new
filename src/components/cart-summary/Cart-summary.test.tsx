@@ -30,7 +30,7 @@ describe('CartSummary', () => {
     useCartStore.getState().addItem(product);
     render(<CartSummary />);
 
-    fireEvent.click(screen.getByLabelText(/увеличить/i));
+    fireEvent.click(screen.getByLabelText(/увеличить/iu));
     expect(useCartStore.getState().items[0].quantity).toBe(2);
   });
 
@@ -38,7 +38,7 @@ describe('CartSummary', () => {
     useCartStore.getState().addItem(product);
     render(<CartSummary />);
 
-    fireEvent.click(screen.getByLabelText(/уменьшить/i));
+    fireEvent.click(screen.getByLabelText(/уменьшить/iu));
     expect(useCartStore.getState().items).toHaveLength(0);
   });
 
@@ -46,7 +46,7 @@ describe('CartSummary', () => {
     useCartStore.getState().addItem(product);
     render(<CartSummary />);
 
-    fireEvent.click(screen.getByLabelText(/удалить/i));
+    fireEvent.click(screen.getByLabelText(/удалить/iu));
     expect(useCartStore.getState().items).toHaveLength(0);
   });
 });

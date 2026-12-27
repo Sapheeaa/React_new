@@ -15,3 +15,11 @@
 - **Decision & justification:** The student chose the function declaration because it reads more clearly as a helper function rather than a component.
 - **Concepts explained:** `async` allows `await` and returns a Promise; the named function is defined inside the effect and called there; it is a helper because the effect calls it directly and it returns no JSX.
 - **TODO:** None.
+
+## 2026-12-26 — Matching component filename casing
+
+- **Did:** Renamed `src/App.tsx` to `src/app.tsx`; existing imports now match the tracked filename casing.
+- **Options considered:** Change the test import to `./App`, or rename `App.tsx` to `app.tsx`; considered the existing filename style and consistency across imports.
+- **Decision & justification:** Rename the module — "пусть все будет в кебаб кейс, маленькие буквы через дефис".
+- **Concepts explained:** Windows may resolve paths regardless of case, while the Linux CI runner requires import casing to match the tracked filename.
+- **TODO:** None.
