@@ -38,11 +38,6 @@ afterEach(() => {
 });
 
 describe('ProductList', () => {
-  it('показывает скелетоны во время загрузки', () => {
-    render(<ProductList />);
-    expect(screen.queryByText('Футболка')).not.toBeInTheDocument();
-  });
-
   it('рендерит карточки после загрузки', async () => {
     render(<ProductList />);
     await waitFor(() => expect(screen.getByText('Футболка')).toBeInTheDocument());

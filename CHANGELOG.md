@@ -159,3 +159,11 @@
 - **Decision & justification:** The student chose `const`-assigned arrow functions "чтобы все было в едином стисе с использованием современного синтаксиса".
 - **Concepts explained:** Function declarations and arrow functions are both modern JavaScript; arrow functions assigned to `const` are not hoisted.
 - **TODO:** Decide whether to address E2E coverage for navigation and deterministic API stubbing.
+
+## 2026-12-27 — Mocking fetch in App test
+
+- **Did:** Stubbed `fetch` in the App test setup with a successful empty-product response and awaited the empty state; preserved the student's removal of the skeleton-loading test.
+- **Options considered:** Call the external FakeStore API or stub `fetch` locally; considered deterministic test behavior and isolation.
+- **Decision & justification:** The student requested a local `fetch` mock in `beforeEach`, consistent with the existing test strategy of mocking fetch to keep tests deterministic.
+- **Concepts explained:** A mocked response prevents unit tests from depending on network availability; `findByText` waits for the asynchronous loading result.
+- **TODO:** None.
